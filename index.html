@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html class="scroll-smooth dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>DINESH . K - Premium Full Stack Portfolio</title>
+    <meta content="Professional portfolio of Dinesh K, a Full Stack Web Developer." name="description" />
+    <meta property="og:title" content="Dinesh K - Full Stack Developer Portfolio" />
+    <meta property="og:description"
+        content="Premium portfolio showcasing high-performance web applications and design." />
+    <meta property="og:image"
+        content="https://lh3.googleusercontent.com/aida-public/AB6AXuBBDWDe5MWpzjJNRXdQDRZP2cEhJ3FCDkeXZrmeF749-kQeZ67tIKZyv5KXJrxMFOL5HcK-7HGX0nMHTKVwT0etU3pTSn5z-QFYneRk9W0ITy_WYSBBEsZC_0ns8-3YQZlTxataCpV6XKR3RXdror4J_PpiRF08BHHtNmFyrX8z-tWYy3Vv5uvjEAuWBhOYPdiXyA4Pe4zrST-m9Qr1ryhlmO0leQyp_h2fCBrjp1rdrYfPnelqeNZUgfdB8m4-tBXmTrwchfygh6Y" />
+    <meta property="og:type" content="website" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Outfit:wght@400;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#10B981",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0B1120",
+                        accent: "#06B6D4",
+                    },
+                    fontFamily: {
+                        sans: ["Plus Jakarta Sans", "sans-serif"],
+                        display: ["Outfit", "sans-serif"],
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    },
+                },
+            },
+        };
+    </script>
+    <style type="text/tailwindcss">
+        :root {
+            --mesh-color: rgba(16, 185, 129, 0.05);
+            --gradient-text: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+        }
+        body {
+            @apply bg-[#0B1120] text-slate-300;
+        }
+        .bg-mesh {
+            background-image: 
+                radial-gradient(circle at 2px 2px, var(--mesh-color) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .gradient-text {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            @apply bg-slate-900/40 backdrop-blur-xl border border-white/5 transition-all duration-300;
+        }
+        .glow-hover:hover {
+            @apply border-primary/40 shadow-[0_0_30px_-10px_rgba(16,185,129,0.3)];
+        }
+        .cinematic-image {
+            filter: saturate(0.6) contrast(1.1) brightness(0.8);
+        }
+        .monogram-circle {
+            background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+        }
+        .nav-link {
+            @apply text-sm font-medium text-slate-400 hover:text-white transition-colors relative;
+        }
+        .hero-title {
+            @apply text-6xl md:text-8xl font-display font-extrabold tracking-tight;
+        }
+        .skill-card {
+            @apply p-8 rounded-2xl glass-card glow-hover border-t-2;
+        }
+        
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Navigation Override */
+        html {
+            scroll-padding-top: 6rem;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+    <div class="fixed inset-0 bg-mesh pointer-events-none z-0"></div>
+    <header class="fixed top-0 w-full z-50 border-b border-white/5 bg-[#0B1120]/80 backdrop-blur-md">
+        <nav class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <div
+                    class="w-11 h-11 monogram-circle rounded-full flex items-center justify-center text-white font-display font-bold text-xl shadow-lg shadow-primary/20 ring-4 ring-white/5">
+                    DK
+                </div>
+                <span class="font-display font-bold text-xl tracking-tighter text-white">DINESH<span
+                        class="text-primary">.</span>K</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a class="nav-link" href="#home">Home</a>
+                <a class="nav-link" href="#about">About</a>
+                <a class="nav-link" href="#skills">Skills</a>
+                <a class="nav-link" href="#projects">Projects</a>
+                <a class="nav-link" href="#contact">Contact</a>
+                <a class="ml-4 px-6 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-full transition-all text-sm font-semibold"
+                    href="#">
+                    Download CV
+                </a>
+            </div>
+            <button class="md:hidden text-white">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </nav>
+    </header>
+    <main class="relative z-10">
+        <section class="relative pt-48 pb-32 overflow-hidden" id="home">
+            <div class="absolute top-1/4 -left-20 w-96 h-96 bg-primary/10 blur-[120px] rounded-full"></div>
+            <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-accent/10 blur-[120px] rounded-full"></div>
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <p class="text-primary font-mono tracking-widest text-sm font-semibold uppercase">Portfolio 2024
+                        </p>
+                        <h1 class="hero-title leading-[1.1]">
+                            <span class="text-white block">DINESH . K</span>
+                            <span class="gradient-text block mt-2">Full Stack Developer</span>
+                        </h1>
+                    </div>
+                    <p class="text-xl text-slate-400 max-w-xl leading-relaxed font-light">
+                        Engineering scalable web architectures and immersive user experiences with a focus on modern
+                        performance standards and high-end visual aesthetics.
+                    </p>
+                    <div class="flex flex-wrap gap-5 pt-4">
+                        <a class="px-8 py-4 bg-primary hover:bg-emerald-400 text-[#0B1120] font-bold rounded-full shadow-xl shadow-primary/20 transition-all flex items-center gap-2 group"
+                            href="#projects">
+                            View My Work
+                            <span
+                                class="material-symbols-outlined text-xl transition-transform group-hover:translate-x-1">arrow_forward</span>
+                        </a>
+                        <a class="px-8 py-4 border border-white/10 hover:border-white/30 text-white font-semibold rounded-full bg-white/5 transition-all backdrop-blur-sm"
+                            href="#about">
+                            About Me
+                        </a>
+                    </div>
+                </div>
+                <div class="relative hidden lg:block group">
+                    <div
+                        class="relative z-10 rounded-2xl overflow-hidden shadow-2xl border border-white/10 cinematic-image">
+                        <img alt="Developer workspace" class="w-full aspect-square object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBDWDe5MWpzjJNRXdQDRZP2cEhJ3FCDkeXZrmeF749-kQeZ67tIKZyv5KXJrxMFOL5HcK-7HGX0nMHTKVwT0etU3pTSn5z-QFYneRk9W0ITy_WYSBBEsZC_0ns8-3YQZlTxataCpV6XKR3RXdror4J_PpiRF08BHHtNmFyrX8z-tWYy3Vv5uvjEAuWBhOYPdiXyA4Pe4zrST-m9Qr1ryhlmO0leQyp_h2fCBrjp1rdrYfPnelqeNZUgfdB8m4-tBXmTrwchfygh6Y" />
+                    </div>
+                    <div
+                        class="absolute -inset-4 border border-primary/20 rounded-[2rem] z-0 -rotate-3 transition-transform group-hover:rotate-0">
+                    </div>
+                    <div
+                        class="absolute -inset-4 border border-accent/20 rounded-[2rem] z-0 rotate-3 transition-transform group-hover:rotate-0">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-32 relative" id="skills">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
+                    <div>
+                        <p class="text-primary font-mono tracking-widest text-sm font-semibold uppercase mb-4">Expertise
+                        </p>
+                        <h2 class="text-4xl md:text-5xl font-display font-bold text-white">My Technical Skills</h2>
+                    </div>
+                    <div class="h-px flex-1 bg-white/5 mx-12 hidden md:block mb-4"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="skill-card border-t-accent">
+                        <div
+                            class="w-14 h-14 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-8">
+                            <span class="material-symbols-outlined text-3xl">desktop_windows</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-5 text-white">Frontend</h3>
+                        <ul class="space-y-4 text-sm">
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-accent"></span> React / Next.js</li>
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-accent"></span> TypeScript</li>
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-accent"></span> Tailwind CSS</li>
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-accent"></span> Framer Motion</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card border-t-primary">
+                        <div
+                            class="w-14 h-14 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-8">
+                            <span class="material-symbols-outlined text-3xl">database</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-5 text-white">Backend</h3>
+                        <ul class="space-y-4 text-sm">
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-primary"></span> Node.js / Express</li>
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-primary"></span> Python / FastAPI</li>
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-primary"></span> GraphQL / REST</li>
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-primary"></span> Auth Architecture</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card border-t-amber-400">
+                        <div
+                            class="w-14 h-14 bg-amber-400/10 text-amber-400 rounded-xl flex items-center justify-center mb-8">
+                            <span class="material-symbols-outlined text-3xl">storage</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-5 text-white">Database</h3>
+                        <ul class="space-y-4 text-sm">
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> PostgreSQL</li>
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> MongoDB</li>
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Redis Cache</li>
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Prisma / TypeORM</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card border-t-indigo-500">
+                        <div
+                            class="w-14 h-14 bg-indigo-500/10 text-indigo-500 rounded-xl flex items-center justify-center mb-8">
+                            <span class="material-symbols-outlined text-3xl">terminal</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-5 text-white">DevOps</h3>
+                        <ul class="space-y-4 text-sm">
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> AWS / GCP</li>
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> Docker / K8s</li>
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> CI/CD Pipelines</li>
+                            <li class="flex items-center gap-3 text-slate-400"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> Terraform</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-32" id="projects">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-20">
+                    <p class="text-primary font-mono tracking-widest text-sm font-semibold uppercase mb-4">Portfolio</p>
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">Latest Projects</h2>
+                    <p class="text-slate-400 max-w-2xl mx-auto">Selected professional works and case studies in
+                        full-stack development.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="group relative glass-card rounded-2xl overflow-hidden glow-hover">
+                        <div class="aspect-video overflow-hidden relative">
+                            <img alt="E-Commerce Platform"
+                                class="w-full h-full object-cover cinematic-image transition-transform duration-700 group-hover:scale-105"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdksseq64jl4XK5QCWUPOEa1IPh9xV2PpITaSxbyvpo3sgL4-Ww-OHeyzrdOnz-OmrbRLWkjB7j-Wsw1kObyzx0VVQpd5U-mBqmajbVVT63MzqTekgukSctZk6bk3_NiJLKmQKfMAmyoPURoBL_tshXbUnjQ1GjXJW7fiR8YfX5hjBhO8n3CHHTDufi6-bP-au2Y1M7oPMBuqIOsy3u2bME6YCe92RMKj2Mru0OizgeVvrfiShy_iN_YZIWDi3lTSi-6jsJEEiMxI" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0B1120] to-transparent opacity-60">
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary rounded">Full-Stack</span>
+                                <span
+                                    class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-white/5 text-slate-400 rounded">React</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-white">NextGen Commerce</h3>
+                            <p class="text-slate-400 text-sm mb-6 line-clamp-2">High-performance headless commerce with
+                                sub-second page loads and custom checkout flows.</p>
+                            <div class="flex items-center justify-between pt-6 border-t border-white/5">
+                                <a class="text-white hover:text-primary flex items-center gap-2 text-sm font-bold transition-colors"
+                                    href="#">
+                                    View Project <span class="material-symbols-outlined text-sm">open_in_new</span>
+                                </a>
+                                <a class="text-slate-500 hover:text-white" href="#">
+                                    <span class="material-symbols-outlined">code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group relative glass-card rounded-2xl overflow-hidden glow-hover">
+                        <div class="aspect-video overflow-hidden relative">
+                            <img alt="Social Media App"
+                                class="w-full h-full object-cover cinematic-image transition-transform duration-700 group-hover:scale-105"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXPWXq-UN5q4YotluapN1speeO_NTCx__uAIcjAfL7XPwEVxCHwKSrLkOvIJ1585Yc25XBlrFec1aVx2GKhuXQrOZXsHr_Mm-ae3vzWHTCHYCCdgU6nTosUzMjQEU7qeZxiF-56_Tx005lcLRpLMrlizXH9M5mC-X7DVymo-erv-ccs7awOvv0jCOVI0T_BC81bwidAGKX1wj5jHBgRcyeaFnXsiitpmXR6alKKwMFFR3cnwFl6Z-_biujp8mBZBsQgl8jRuj7ttE" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0B1120] to-transparent opacity-60">
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-accent/10 text-accent rounded">UI/UX</span>
+                                <span
+                                    class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-white/5 text-slate-400 rounded">Next.js</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Aura Network</h3>
+                            <p class="text-slate-400 text-sm mb-6 line-clamp-2">A minimalist social experience focused
+                                on privacy and decentralized content storage.</p>
+                            <div class="flex items-center justify-between pt-6 border-t border-white/5">
+                                <a class="text-white hover:text-primary flex items-center gap-2 text-sm font-bold transition-colors"
+                                    href="#">
+                                    View Project <span class="material-symbols-outlined text-sm">open_in_new</span>
+                                </a>
+                                <a class="text-slate-500 hover:text-white" href="#">
+                                    <span class="material-symbols-outlined">code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group relative glass-card rounded-2xl overflow-hidden glow-hover">
+                        <div class="aspect-video overflow-hidden relative">
+                            <img alt="Fintech Dashboard"
+                                class="w-full h-full object-cover cinematic-image transition-transform duration-700 group-hover:scale-105"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbxcmktGvwiGHIbyHceHKVp1Fha91TD_LcvNfw2oDyszUEsG3xf6Z7lVxFfoqhUDRfMugoI_14tFYhtZoCCU4ukr0_cinCwAMq1iAeEVrCw7xdtO0g6oWOZZBqaBVe_zi9r3LULVyEbN-S7MhWXksqfQyYqnEqd0hhxzc3ISusnm8p2Q6tkk0ydf0t6kjFviW1A7NXfNB3IjCWYmskHjesXULIvmGbYMliit__O77p6mpMquU_S41S-FEEtkcUd6Y3xabC_SLSD9Q" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0B1120] to-transparent opacity-60">
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 rounded">Fintech</span>
+                                <span
+                                    class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-white/5 text-slate-400 rounded">Python</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-white">Quantum Analytics</h3>
+                            <p class="text-slate-400 text-sm mb-6 line-clamp-2">Real-time data processing dashboard for
+                                predictive financial market analysis.</p>
+                            <div class="flex items-center justify-between pt-6 border-t border-white/5">
+                                <a class="text-white hover:text-primary flex items-center gap-2 text-sm font-bold transition-colors"
+                                    href="#">
+                                    View Project <span class="material-symbols-outlined text-sm">open_in_new</span>
+                                </a>
+                                <a class="text-slate-500 hover:text-white" href="#">
+                                    <span class="material-symbols-outlined">code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-32 bg-white/[0.02] border-y border-white/5" id="contact">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <p class="text-primary font-mono tracking-widest text-sm font-semibold uppercase mb-4">Collaboration
+                    </p>
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-4">Let's Build Something</h2>
+                    <p class="text-slate-400">Available for freelance opportunities and full-time roles.</p>
+                </div>
+                <form class="glass-card p-10 md:p-14 rounded-3xl shadow-2xl space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-3">
+                            <label class="text-xs font-bold uppercase tracking-widest text-slate-500" for="name">Full
+                                Name</label>
+                            <input
+                                class="w-full bg-white/5 border-white/10 rounded-xl p-4 focus:ring-primary focus:border-primary text-white outline-none transition-all placeholder:text-slate-600"
+                                id="name" placeholder="John Doe" type="text" />
+                        </div>
+                        <div class="space-y-3">
+                            <label class="text-xs font-bold uppercase tracking-widest text-slate-500" for="email">Email
+                                Address</label>
+                            <input
+                                class="w-full bg-white/5 border-white/10 rounded-xl p-4 focus:ring-primary focus:border-primary text-white outline-none transition-all placeholder:text-slate-600"
+                                id="email" placeholder="john@example.com" type="email" />
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="text-xs font-bold uppercase tracking-widest text-slate-500" for="message">Your
+                            Message</label>
+                        <textarea
+                            class="w-full bg-white/5 border-white/10 rounded-xl p-4 focus:ring-primary focus:border-primary text-white outline-none transition-all placeholder:text-slate-600"
+                            id="message" placeholder="Tell me about your project..." rows="5"></textarea>
+                    </div>
+                    <button
+                        class="w-full py-5 bg-primary hover:bg-emerald-400 text-[#0B1120] font-black uppercase tracking-widest rounded-xl transition-all shadow-xl shadow-primary/20"
+                        type="submit">
+                        Send Inquiry
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer class="py-20 border-t border-white/5 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col items-center">
+            <div class="flex items-center gap-3 mb-12">
+                <div
+                    class="w-10 h-10 monogram-circle rounded-full flex items-center justify-center text-white font-display font-bold text-lg">
+                    DK</div>
+                <span class="font-display font-bold text-xl text-white">DINESH . K</span>
+            </div>
+            <div class="flex gap-8 mb-12">
+                <a class="text-slate-500 hover:text-white transition-colors" href="#">
+                    <img alt="Github" class="invert opacity-50 hover:opacity-100 w-6 h-6"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfTWeVhmO5KDlxEK8o3uAcaWRm6qAv1mPZ3WTjMMbboTT3ootmuLaDenf9nYxQmwyLTn8TYaWkaJU-n_KqWpDF0-NS0D3KU-bALuiMMiEKk6rrEYyDsYSteXQJN6k_L8hhw932Ovdi6qijWWgk16Ga4nmuvMZ29uJQDXm2Y5HSAwyg2Fg-ubbAJtwgcS6337ejKEl6mGFwJL0Ykc29U7KzIOoReyj0QTUc2RlhkwLOvFs_0BU-N7rXeKubQauprRmbm_uVjqSpfo8" />
+                </a>
+                <a class="text-slate-500 hover:text-white transition-colors" href="#">
+                    <img alt="LinkedIn" class="invert opacity-50 hover:opacity-100 w-6 h-6"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA05oLVVIbDjIFCWz4Y61wAZnANJsXQqIkct7y7URHcShKte2lFR622tB23Clbkl_xq9sQGYrBqsy6236tEMiZTRiGKpotQzkyK4Boy1K2ZQ8zX-TbVO3HxJRYlBBf-0glZIaEJoVtYu-BV1TIDlXnbStvpKp2ZLKGDIYOnDdhpuXcLYQIKs9V78jUljKKunERzIVQ0uQjas38D_55wnO6FTKPi5Pl5NPVRcuyosqg934sDerrj0rYLFPjSmj7AHaKAwthfsHh3BUo" />
+                </a>
+                <a class="text-slate-500 hover:text-white transition-colors" href="#">
+                    <img alt="Twitter" class="invert opacity-50 hover:opacity-100 w-6 h-6"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjDXKMKt3euCEwLei6y0I9ne7yDdjj6DdAEROq5VcvORIVFesm6e41xAzUvX_BWPA4PeMbLc0CHfE2H5JQgMiTCeoDdBWkpupLh2rLMag-hDKPeyRc9jSiy5bCFtJwoeFZKx3RhZsL6Xl6reE5J65I7zElQ4Kls9GkcQ5DdPaXFaVgbaxZUZ5EdpiYT5JCPw4UGw3iyA1e9Ptt7xEqueT-4Bo-4qkYcrwM49rKqNdja-lINS27lVaA5oSV6x4gqUkwc5xupRNx5QM" />
+                </a>
+            </div>
+            <p class="text-slate-600 text-sm font-medium">© 2024 DINESH . K — DESIGNED FOR PERFORMANCE</p>
+        </div>
+    </footer>
+    <div class="fixed bottom-8 right-8 z-50">
+        <button
+            class="w-14 h-14 rounded-full bg-slate-900 border border-white/10 shadow-2xl flex items-center justify-center group hover:border-primary/50 transition-all"
+            onclick="document.documentElement.classList.toggle('dark')">
+            <span class="material-symbols-outlined text-slate-400 group-hover:text-primary">contrast</span>
+        </button>
+    </div>
+
+
+    <script>
+        // Animation Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Elements to animate
+            const elementsToAnimate = [
+                '.hero-title',
+                '#home p',
+                '.cinematic-image',
+                '.skill-card',
+                '#projects .glass-card',
+                '#contact form',
+                '.section-header' // Will add this class manually if needed, or target h2s
+            ];
+
+            // Also target section headers specially
+            document.querySelectorAll('h2').forEach(el => el.classList.add('reveal'));
+            document.querySelectorAll('h2').forEach(el => observer.observe(el));
+
+            elementsToAnimate.forEach(selector => {
+                const els = document.querySelectorAll(selector);
+                els.forEach((el, index) => {
+                    el.classList.add('reveal');
+                    // Stagger animations for cards
+                    if (selector.includes('card')) {
+                        el.style.transitionDelay = `${(index % 4) * 100}ms`;
+                    }
+                    observer.observe(el);
+                });
+            });
+
+            // Form Handling
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const btn = form.querySelector('button[type="submit"]');
+                    const originalText = btn.innerText;
+
+                    btn.innerHTML = `<span class="material-symbols-outlined animate-spin">refresh</span> Sending...`;
+                    btn.disabled = true;
+
+                    setTimeout(() => {
+                        btn.innerHTML = `<span class="material-symbols-outlined">check_circle</span> Sent Successfully`;
+                        btn.classList.remove('bg-primary', 'text-[#0B1120]');
+                        btn.classList.add('bg-emerald-500', 'text-white');
+                        form.reset();
+
+                        setTimeout(() => {
+                            btn.innerHTML = originalText;
+                            btn.disabled = false;
+                            btn.classList.add('bg-primary', 'text-[#0B1120]');
+                            btn.classList.remove('bg-emerald-500', 'text-white');
+                        }, 3000);
+                    }, 1500);
+                });
+            }
+
+            // Active Navigation Link
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const updateActiveLink = () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (window.scrollY >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-slate-400');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.remove('text-slate-400');
+                        link.classList.add('text-white');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', updateActiveLink);
+        });
+    </script>
+</body>
+
+</html>
